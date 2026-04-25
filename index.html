@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Peralta v4</title>
+<style>
+:root{--bg:#0d0f14;--sur:#141720;--bor:#252a38;--acc:#c8a96e;--blu:#4a90d9;--grn:#5ec98a;--pur:#a78bfa;--org:#f59e6b;--red:#e05c5c;--txt:#e8eaf0;--mut:#7a8299;--mu2:#4a5168;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding-bottom:80px;}
+
+/* NAV */
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,15,20,.97);border-top:1px solid var(--bor);display:flex;z-index:99;}
+nav button{flex:1;padding:.7rem .2rem .5rem;background:none;border:none;color:var(--mut);font-size:.58rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:color .15s;}
+nav button.on{color:var(--acc);}
+nav button span{font-size:1.1rem;}
+
+/* PANELS */
+.pnl{display:none;padding:1rem;}
+.pnl.on{display:block;}
+
+/* HEADER */
+.hdr{padding:1.2rem 1rem .8rem;border-bottom:1px solid var(--bor);margin-bottom:1rem;}
+.hlb{font-size:.6rem;letter-spacing:.18em;color:var(--acc);text-transform:uppercase;margin-bottom:.3rem;}
+.htl{font-size:1.6rem;font-weight:800;line-height:1.1;margin-bottom:.3rem;}
+.htl em{color:var(--acc);font-style:normal;}
+.hsb{font-size:.72rem;color:var(--mut);line-height:1.6;}
+
+/* CARDS */
+.card{background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:.9rem;margin-bottom:.7rem;}
+.card.acc{border-color:rgba(200,169,110,.3);}
+.card.blu{border-color:rgba(74,144,217,.25);}
+.card.grn{border-color:rgba(94,201,138,.25);}
+
+/* STATS GRID */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem;}
+.sc{background:var(--sur);border:1px solid var(--bor);border-radius:10px;padding:.7rem .8rem;border-top:2px solid;}
+.sc.a{border-top-color:var(--acc);}
+.sc.b{border-top-color:var(--blu);}
+.sc.g{border-top-color:var(--grn);}
+.sc.p{border-top-color:var(--pur);}
+.slb{font-size:.58rem;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.15rem;}
+.sv{font-size:1.4rem;font-weight:800;line-height:1;}
+.sc.a .sv{color:var(--acc);}
+.sc.b .sv{color:var(--blu);}
+.sc.g .sv{color:var(--grn);}
+.sc.p .sv{color:var(--pur);}
+.sd{font-size:.62rem;color:var(--mut);}
+
+/* SEC */
+.sec{font-size:.6rem;color:var(--mu2);text-transform:uppercase;letter-spacing:.15em;margin:.9rem 0 .5rem;display:flex;align-items:center;gap:.6rem;}
+.sec::after{content:'';flex:1;height:1px;background:var(--bor);}
+
+/* ALERT */
+.al{border-radius:8px;padding:.55rem .8rem;font-size:.73rem;display:flex;gap:.45rem;margin-bottom:.55rem;line-height:1.5;}
+.al.w{background:rgba(224,92,92,.07);border:1px solid rgba(224,92,92,.2);color:#f0a0a0;}
+.al.i{background:rgba(200,169,110,.06);border:1px solid rgba(200,169,110,.18);color:var(--acc);}
+.al.t{background:rgba(94,201,138,.06);border:1px solid rgba(94,201,138,.18);color:var(--grn);}
+
+/* DAY ACCORDION */
+.dc{background:var(--sur);border:1px solid var(--bor);border-radius:11px;margin-bottom:.55rem;overflow:hidden;}
+.dc.key{border-color:rgba(200,169,110,.28);}
+.dh{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;cursor:pointer;user-select:none;}
+.dbg{font-size:1.1rem;font-weight:800;color:var(--acc);min-width:22px;}
+.dn{font-size:.8rem;font-weight:600;}
+.dm{font-size:.6rem;color:var(--mut);}
+.dld{margin-left:auto;font-size:.56rem;padding:.18rem .45rem;border-radius:20px;border:1px solid;}
+.lh{border-color:rgba(224,92,92,.35);color:var(--red);background:rgba(224,92,92,.08);}
+.lm{border-color:rgba(200,169,110,.35);color:var(--acc);background:rgba(200,169,110,.08);}
+.lf{border-color:rgba(74,144,217,.3);color:var(--blu);background:rgba(74,144,217,.06);}
+.dch{color:var(--mu2);font-size:.65rem;transition:transform .2s;margin-left:.3rem;}
+.dc.op .dch{transform:rotate(180deg);}
+.db{padding:.55rem .9rem;border-top:1px solid var(--bor);display:none;flex-direction:column;gap:.22rem;}
+.dc.op .db{display:flex;}
+.bk{display:flex;align-items:center;gap:.45rem;padding:.3rem .5rem;border-radius:6px;font-size:.7rem;}
+.bt{font-size:.59rem;color:var(--mut);min-width:92px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.bd{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.bl{flex:1;}
+.btg{font-size:.54rem;padding:.1rem .3rem;border-radius:3px;flex-shrink:0;}
+.bw{opacity:.45;}
+.bw .bd{background:var(--mu2);}
+.bcl .bd{background:var(--blu);}
+.bcl{background:rgba(74,144,217,.07);}
+.bcl .btg{background:rgba(74,144,217,.15);color:var(--blu);}
+.bpr .bd{background:var(--acc);}
+.bpr{background:rgba(200,169,110,.09);border:1px solid rgba(200,169,110,.15);}
+.bpr .btg{background:rgba(200,169,110,.2);color:var(--acc);}
+.bst .bd{background:var(--acc);}
+.bst{background:rgba(200,169,110,.06);}
+.bst .btg{background:rgba(200,169,110,.13);color:var(--acc);}
+.brv .bd{background:var(--grn);}
+.brv{background:rgba(94,201,138,.06);}
+.brv .btg{background:rgba(94,201,138,.12);color:var(--grn);}
+.bch .bd{background:var(--pur);}
+.bch{background:rgba(167,139,250,.07);}
+.bch .btg{background:rgba(167,139,250,.13);color:var(--pur);}
+.bpp .bd{background:var(--org);}
+.bpp{background:rgba(245,158,107,.07);}
+.bpp .btg{background:rgba(245,158,107,.13);color:var(--org);}
+.bfr{opacity:.35;}
+.bfr .bd{background:var(--mu2);}
+
+/* EXAMS */
+.ec{background:var(--sur);border:1px solid var(--bor);border-radius:11px;padding:.9rem;margin-bottom:.6rem;border-top:3px solid;}
+.ec.a{border-top-color:var(--acc);}
+.ec.b{border-top-color:var(--blu);}
+.ec.g{border-top-color:var(--grn);}
+.en{font-size:.82rem;font-weight:600;margin-bottom:.18rem;}
+.ec.a .en{color:var(--acc);}
+.ec.b .en{color:var(--blu);}
+.ec.g .en{color:var(--grn);}
+.edt{font-size:.62rem;color:var(--mut);margin-bottom:.5rem;}
+.ecnt{font-size:2rem;font-weight:800;line-height:1;}
+.ec.a .ecnt{color:var(--acc);}
+.ec.b .ecnt{color:var(--blu);}
+.ec.g .ecnt{color:var(--grn);}
+.ecl{font-size:.6rem;color:var(--mut);margin-bottom:.5rem;}
+.ebar{height:3px;background:var(--bor);border-radius:2px;overflow:hidden;margin-bottom:.5rem;}
+.ebf{height:100%;border-radius:2px;}
+.ec.a .ebf{background:var(--acc);}
+.ec.b .ebf{background:var(--blu);}
+.ec.g .ebf{background:var(--grn);}
+.estr{font-size:.68rem;color:var(--mut);line-height:1.5;}
+.einp{background:var(--bg);border:1px solid var(--bor);border-radius:7px;color:var(--txt);padding:.35rem .6rem;font-size:.73rem;width:100%;margin-top:.4rem;}
+.einp:focus{outline:none;border-color:var(--acc);}
+
+/* POMODORO */
+.pw{text-align:center;padding:1.2rem .5rem;}
+.pph{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.3rem;}
+.pw.wk .pph{color:var(--acc);}
+.pw.bk .pph{color:var(--grn);}
+.pring{width:160px;height:160px;margin:.3rem auto .6rem;position:relative;}
+.pring svg{transform:rotate(-90deg);}
+.pring circle{fill:none;stroke-width:7;}
+.rbg{stroke:var(--bor);}
+.rfg{stroke-linecap:round;transition:stroke-dashoffset .9s linear;}
+.pw.wk .rfg{stroke:var(--acc);}
+.pw.bk .rfg{stroke:var(--grn);}
+.pinn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.1rem;}
+.ptm{font-size:2.6rem;font-weight:800;line-height:1;}
+.pw.wk .ptm{color:var(--acc);}
+.pw.bk .ptm{color:var(--grn);}
+.pml{font-size:.6rem;color:var(--mut);}
+.psub{font-size:.7rem;color:var(--mut);margin-bottom:.9rem;}
+.pbtns{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;}
+.pb{padding:.45rem 1rem;border-radius:8px;font-size:.72rem;cursor:pointer;border:1px solid;transition:all .15s;}
+.pb.st{border-color:var(--acc);color:var(--acc);background:rgba(200,169,110,.1);}
+.pb.rs{border-color:var(--mu2);color:var(--mut);background:transparent;}
+.pb.sk{border-color:var(--mu2);color:var(--mut);background:transparent;font-size:.65rem;}
+.pcnt{font-size:.65rem;color:var(--mut);margin-top:.7rem;}
+.psel{background:var(--sur);border:1px solid var(--bor);border-radius:8px;color:var(--txt);padding:.4rem .7rem;font-size:.73rem;width:100%;margin-bottom:.8rem;}
+.psel:focus{outline:none;border-color:var(--acc);}
+
+/* HEATMAP */
+.hmw{overflow-x:auto;padding-bottom:.3rem;}
+.hmlb{display:flex;gap:3px;margin-bottom:3px;padding-left:28px;font-size:.56rem;color:var(--mu2);}
+.hmlb span{width:18px;text-align:center;}
+.hmr{display:flex;align-items:center;gap:3px;margin-bottom:3px;}
+.hmrl{font-size:.54rem;color:var(--mu2);width:24px;text-align:right;padding-right:4px;flex-shrink:0;}
+.hmc{width:18px;height:18px;border-radius:3px;cursor:pointer;transition:transform .1s;}
+.hmc:hover{transform:scale(1.2);}
+.h0{background:var(--sur);border:1px solid var(--bor);}
+.h1{background:rgba(200,169,110,.2);}
+.h2{background:rgba(200,169,110,.5);}
+.h3{background:rgba(200,169,110,.88);}
+.hmleg{display:flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.6rem;color:var(--mut);}
+.hmsw{width:12px;height:12px;border-radius:2px;}
+
+/* PROG */
+.pg{background:var(--sur);border:1px solid var(--bor);border-radius:10px;padding:.8rem;font-size:.74rem;color:var(--mut);line-height:1.9;margin-bottom:.7rem;}
+
+/* CHECKLIST */
+.ci{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;cursor:pointer;}
+.ci input{accent-color:var(--acc);width:15px;height:15px;}
+.ci label{font-size:.75rem;color:var(--mut);cursor:pointer;}
+.ci.dn label{text-decoration:line-through;opacity:.4;}
+
+/* TROW */
+.tr{display:flex;gap:.8rem;background:var(--sur);border:1px solid var(--bor);border-radius:10px;padding:.8rem .9rem;margin-bottom:.55rem;}
+.tn{font-size:1.3rem;font-weight:800;color:var(--bor);line-height:1;flex-shrink:0;width:22px;}
+.tnm{font-size:.8rem;font-weight:600;color:var(--acc);margin-bottom:.18rem;}
+.tds{font-size:.72rem;color:var(--mut);line-height:1.55;}
+
+/* FOCUS BANNER */
+.fb{background:linear-gradient(135deg,rgba(200,169,110,.1),rgba(74,144,217,.05));border:1px solid rgba(200,169,110,.22);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.8rem;}
+.fbl{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:.25rem;}
+.fbt{font-size:1.15rem;font-weight:700;margin-bottom:.22rem;}
+.fbs{font-size:.73rem;color:var(--mut);line-height:1.55;}
+.fbtg{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.55rem;}
+.ftg{font-size:.58rem;padding:.15rem .45rem;border-radius:4px;}
+.fa{background:rgba(200,169,110,.15);color:var(--acc);}
+.fb2{background:rgba(74,144,217,.13);color:var(--blu);}
+.fg{background:rgba(94,201,138,.12);color:var(--grn);}
+
+/* MATERIA CARD */
+.mc{background:var(--sur);border:1px solid var(--bor);border-radius:11px;padding:.9rem;margin-bottom:.6rem;border-bottom:3px solid;}
+.mc1{border-bottom-color:var(--acc);}
+.mc2{border-bottom-color:var(--blu);}
+.mc3{border-bottom-color:var(--grn);}
+.mic{font-size:1rem;margin-bottom:.3rem;}
+.mnm{font-size:.82rem;font-weight:600;margin-bottom:.18rem;}
+.mc1 .mnm{color:var(--acc);}
+.mc2 .mnm{color:var(--blu);}
+.mc3 .mnm{color:var(--grn);}
+.mwh{font-size:.64rem;color:var(--mut);margin-bottom:.4rem;line-height:1.5;}
+.mtp{font-size:.72rem;color:var(--mut);line-height:1.55;}
+.mtm{margin-top:.6rem;padding-top:.55rem;border-top:1px solid var(--bor);font-size:.63rem;color:var(--mut);line-height:1.6;}
+.mtm span{color:var(--txt);}
+
+/* UTIL */
+.motiv{font-size:.72rem;color:var(--acc);font-style:italic;opacity:.75;margin-top:.6rem;}
+.cbtn{padding:.32rem .7rem;border-radius:6px;border:1px solid var(--acc);background:rgba(200,169,110,.1);color:var(--acc);font-size:.65rem;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ===== PANEL: SEMANA ===== -->
+<div class="pnl on" id="p0">
+<div class="hdr">
+  <div class="hlb">Sistema Peralta · v4</div>
+  <div class="htl">Rutina Semanal<br><em>Sr. Peralta</em></div>
+  <div class="hsb">Trabajo Lun–Vie · Clases Lun/Mar/Jue/Vie/Sáb · Iglesia Mié/Sáb/Dom</div>
+  <div class="motiv" id="motiv"></div>
+</div>
+
+<div class="sg">
+  <div class="sc a"><div class="slb">Estudio/sem</div><div class="sv">~9h</div><div class="sd">Bloques</div></div>
+  <div class="sc b"><div class="slb">Noches clase</div><div class="sv">5</div><div class="sd">Lun·Mar·Jue·Vie·Sáb</div></div>
+  <div class="sc g"><div class="slb">Próx. ventana</div><div class="sv" id="stat1">—</div><div class="sd">Oro de estudio</div></div>
+  <div class="sc p"><div class="slb">Adherencia</div><div class="sv" id="stat2">0%</div><div class="sd">Tracker</div></div>
+</div>
+
+<div class="fb">
+  <div class="fbl">Hoy — <span id="fw-day"></span></div>
+  <div class="fbt" id="fw-tip"></div>
+  <div class="fbs" id="fw-sub"></div>
+  <div class="fbtg">
+    <span class="ftg fa">Contabilidad</span>
+    <span class="ftg fb2">Álgebra</span>
+    <span class="ftg fg">Aduanas</span>
+  </div>
+</div>
+
+<div class="sec">Checklist de Hoy</div>
+<div class="card" id="today-cl"></div>
+
+<div class="al i"><span>⭐</span><span><strong>Ventanas de oro: Mié tarde, Vie tarde, Sáb mañana.</strong> Protéjalas — ahí va todo el estudio profundo.</span></div>
+<div class="al w"><span>⚠️</span><span>Días <strong>Lun/Mar/Jue/Vie</strong>: trabajo + clase nocturna. Estudio extra mínimo esos días.</span></div>
+</div>
+
+<!-- ===== PANEL: HORARIO ===== -->
+<div class="pnl" id="p1">
+<div class="sec" style="margin-top:.5rem;">Toque un día para expandir</div>
+
+<div class="dc" id="dL">
+  <div class="dh" onclick="tog('dL')"><span class="dbg">L</span><div><div class="dn">Lunes</div><div class="dm">Trabajo · Clase 6–10pm</div></div><span class="dld lh">ALTA</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bw"><span class="bt">8:00–5:00pm</span><span class="bd"></span><span class="bl">Trabajo presencial</span></div>
+    <div class="bk bfr"><span class="bt">5:00–5:50pm</span><span class="bd"></span><span class="bl">Tránsito / descanso</span></div>
+    <div class="bk bcl"><span class="bt">6:00–8:00pm</span><span class="bd"></span><span class="bl">Clase general</span><span class="btg">CLASE</span></div>
+    <div class="bk bpr"><span class="bt">8:00–10:00pm</span><span class="bd"></span><span class="bl">Contabilidad — clase</span><span class="btg">★ PRIO</span></div>
+    <div class="bk bfr"><span class="bt">10pm+</span><span class="bd"></span><span class="bl">Descanso total</span></div>
+  </div>
+</div>
+
+<div class="dc" id="dM">
+  <div class="dh" onclick="tog('dM')"><span class="dbg">M</span><div><div class="dn">Martes</div><div class="dm">Trabajo · Clase 2–4pm · Álgebra 8–10pm</div></div><span class="dld lh">ALTA</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bw"><span class="bt">8:00–2:00pm</span><span class="bd"></span><span class="bl">Trabajo presencial</span></div>
+    <div class="bk bcl"><span class="bt">2:00–4:00pm</span><span class="bd"></span><span class="bl">Clase virtual</span><span class="btg">CLASE</span></div>
+    <div class="bk brv"><span class="bt">4:00–4:45pm</span><span class="bd"></span><span class="bl">Repaso rápido + anotar dudas</span><span class="btg">45 MIN</span></div>
+    <div class="bk bfr"><span class="bt">5:00–7:30pm</span><span class="bd"></span><span class="bl">Descanso / comida</span></div>
+    <div class="bk bpr"><span class="bt">8:00–10:00pm</span><span class="bd"></span><span class="bl">Álgebra — clase</span><span class="btg">★ PRIO</span></div>
+    <div class="bk brv"><span class="bt">10:00–10:15pm</span><span class="bd"></span><span class="bl">Anotar dudas</span><span class="btg">RÁPIDO</span></div>
+  </div>
+</div>
+
+<div class="dc key" id="dX">
+  <div class="dh" onclick="tog('dX')"><span class="dbg">X</span><div><div class="dn">Miércoles ⭐</div><div class="dm">Sin clase · Iglesia 7–9pm</div></div><span class="dld lm">VENTANA</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bw"><span class="bt">8:00–5:00pm</span><span class="bd"></span><span class="bl">Trabajo presencial</span></div>
+    <div class="bk bst"><span class="bt">5:30–6:45pm</span><span class="bd"></span><span class="bl">Estudio profundo: Conta o Álgebra</span><span class="btg">75 MIN ★</span></div>
+    <div class="bk bch"><span class="bt">7:00–9:00pm</span><span class="bd"></span><span class="bl">Iglesia</span><span class="btg">IGLESIA</span></div>
+    <div class="bk bfr"><span class="bt">9pm+</span><span class="bd"></span><span class="bl">Descanso</span></div>
+  </div>
+</div>
+
+<div class="dc" id="dJ">
+  <div class="dh" onclick="tog('dJ')"><span class="dbg">J</span><div><div class="dn">Jueves</div><div class="dm">Trabajo · Aduanas virtual 7–10pm</div></div><span class="dld lh">ALTA</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bw"><span class="bt">8:00–5:00pm</span><span class="bd"></span><span class="bl">Trabajo presencial</span></div>
+    <div class="bk bpp"><span class="bt">5:30–6:45pm</span><span class="bd"></span><span class="bl">Prep: leer tema de Aduanas</span><span class="btg">PREP ★</span></div>
+    <div class="bk bpr"><span class="bt">7:00–10:00pm</span><span class="bd"></span><span class="bl">Gestión de Aduanas — clase virtual</span><span class="btg">★ PRIO</span></div>
+    <div class="bk bfr"><span class="bt">10pm+</span><span class="bd"></span><span class="bl">Descanso total</span></div>
+  </div>
+</div>
+
+<div class="dc key" id="dV">
+  <div class="dh" onclick="tog('dV')"><span class="dbg">V</span><div><div class="dn">Viernes ⭐</div><div class="dm">Trabajo virtual · Contabilidad 7–10pm</div></div><span class="dld lm">VENTANA</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bw"><span class="bt">8:00–~5:00pm</span><span class="bd"></span><span class="bl">Trabajo virtual</span></div>
+    <div class="bk bfr"><span class="bt">5:00–5:30pm</span><span class="bd"></span><span class="bl">Pausa — desconexión</span></div>
+    <div class="bk bst"><span class="bt">5:30–6:45pm</span><span class="bd"></span><span class="bl">Álgebra — práctica de ejercicios</span><span class="btg">75 MIN ★</span></div>
+    <div class="bk bpr"><span class="bt">7:00–10:00pm</span><span class="bd"></span><span class="bl">Contabilidad — clase</span><span class="btg">★ PRIO</span></div>
+  </div>
+</div>
+
+<div class="dc key" id="dS">
+  <div class="dh" onclick="tog('dS')"><span class="dbg">S</span><div><div class="dn">Sábado ⭐ Mañana de Oro</div><div class="dm">Sin trabajo · Clase 12–3pm · Iglesia 7pm</div></div><span class="dld lm">LIBRE AM</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bst"><span class="bt">9:00–11:30am</span><span class="bd"></span><span class="bl">Estudio profundo: Aduanas + repaso</span><span class="btg">2.5 HRS ★</span></div>
+    <div class="bk bcl"><span class="bt">12:00–3:00pm</span><span class="bd"></span><span class="bl">Clase universitaria</span><span class="btg">CLASE</span></div>
+    <div class="bk bfr"><span class="bt">3:00–6:45pm</span><span class="bd"></span><span class="bl">Descanso / tiempo personal</span></div>
+    <div class="bk bch"><span class="bt">7:00–10:00pm</span><span class="bd"></span><span class="bl">Iglesia</span><span class="btg">IGLESIA</span></div>
+  </div>
+</div>
+
+<div class="dc" id="dD">
+  <div class="dh" onclick="tog('dD')"><span class="dbg">D</span><div><div class="dn">Domingo — Descanso</div><div class="dm">Iglesia 9:30–12pm · Tarde libre</div></div><span class="dld lf">LIBRE</span><span class="dch">▼</span></div>
+  <div class="db">
+    <div class="bk bch"><span class="bt">9:30–12:00pm</span><span class="bd"></span><span class="bl">Iglesia</span><span class="btg">IGLESIA</span></div>
+    <div class="bk brv"><span class="bt">12:30–1:00pm</span><span class="bd"></span><span class="bl">Repaso breve solo si hay examen</span><span class="btg">OPCIONAL</span></div>
+    <div class="bk bfr"><span class="bt">Resto</span><span class="bd"></span><span class="bl">Descanso completo — familia</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== PANEL: EXÁMENES ===== -->
+<div class="pnl" id="p2">
+<div class="sec" style="margin-top:.5rem;">Ingrese sus fechas de examen</div>
+
+<div class="card">
+  <div style="font-size:.68rem;color:var(--mut);margin-bottom:.7rem;">📅 Toque una fecha para editar:</div>
+  <div style="display:flex;flex-direction:column;gap:.6rem;">
+    <div><div style="font-size:.65rem;color:var(--acc);margin-bottom:.2rem;">📊 Contabilidad</div><input class="einp" type="date" id="d1" oninput="sv();re()"></div>
+    <div><div style="font-size:.65rem;color:var(--blu);margin-bottom:.2rem;">📐 Álgebra</div><input class="einp" type="date" id="d2" oninput="sv();re()"></div>
+    <div><div style="font-size:.65rem;color:var(--grn);margin-bottom:.2rem;">🌐 Aduanas</div><input class="einp" type="date" id="d3" oninput="sv();re()"></div>
+  </div>
+  <button class="cbtn" style="margin-top:.7rem;" onclick="clrEx()">Limpiar fechas</button>
+</div>
+
+<div id="ecards"></div>
+
+<div class="sec">Estrategia según proximidad</div>
+<div class="tr"><div class="tn">14+</div><div><div class="tnm">Más de 14 días</div><div class="tds">Ritmo normal. La consistencia semanal es su preparación. Confíe en el sistema.</div></div></div>
+<div class="tr"><div class="tn">7</div><div><div class="tnm">7–14 días — refuerzo</div><div class="tds">Agregue 30 min extra el viernes. Empiece a repasar sus apuntes de errores propios.</div></div></div>
+<div class="tr"><div class="tn">3</div><div><div class="tnm">Menos de 7 días — modo examen</div><div class="tds">El sábado mañana se convierte en repaso intensivo. Active Recall + resolución de casos.</div></div></div>
+</div>
+
+<!-- ===== PANEL: POMODORO ===== -->
+<div class="pnl" id="p3">
+<div class="sec" style="margin-top:.5rem;">Timer Pomodoro 50/10</div>
+<select class="psel" id="psel" onchange="pmc()">
+  <option value="">— Seleccione materia —</option>
+  <option>📊 Contabilidad</option>
+  <option>📐 Álgebra</option>
+  <option>🌐 Gestión de Aduanas</option>
+  <option>📚 Otra</option>
+</select>
+<div class="pw wk" id="pw">
+  <div class="pph" id="pph">ENFOQUE</div>
+  <div class="pring">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle class="rbg" cx="80" cy="80" r="70"/>
+      <circle class="rfg" id="rfg" cx="80" cy="80" r="70" stroke-dasharray="439.8" stroke-dashoffset="0"/>
+    </svg>
+    <div class="pinn">
+      <div class="ptm" id="ptm">50:00</div>
+      <div class="pml" id="pml"></div>
+    </div>
+  </div>
+  <div class="psub" id="psb">Mantén el foco — sin interrupciones</div>
+  <div class="pbtns">
+    <button class="pb st" id="pbtn" onclick="ptog()">▶ Iniciar</button>
+    <button class="pb rs" onclick="prst()">✕ Reset</button>
+    <button class="pb sk" onclick="pskp()">⟶ Saltar</button>
+  </div>
+  <div class="pcnt" id="pcnt">Pomodoros: 0</div>
+</div>
+<div class="al i"><span>ℹ️</span><span><strong>¿Por qué 50/10?</strong> Al venir del trabajo, su concentración ya está activa. 50 min aprovecha ese estado. El descanso de 10 min permite recuperar sin perder el hilo.</span></div>
+</div>
+
+<!-- ===== PANEL: MATERIAS ===== -->
+<div class="pnl" id="p4">
+<div class="al i" style="margin-top:.5rem;"><span>📌</span><span>Solo estas 3 materias reciben estudio extra. Las demás se atienden dentro del salón.</span></div>
+
+<div class="mc mc1"><div class="mic">📊</div><div class="mnm">Contabilidad</div><div class="mwh">Clase: Lun 8–10pm · Vie 7–10pm</div><div class="mtp">Práctica constante. Conecte los conceptos con su experiencia en el banco. Mantenga un registro de sus errores propios para repasar antes de exámenes.</div><div class="mtm">Extra: <span>~3 hrs/sem</span> · Cuándo: <span>Mié 5:30pm + Vie 5:30pm</span></div></div>
+
+<div class="mc mc2"><div class="mic">📐</div><div class="mnm">Álgebra</div><div class="mwh">Clase: Mar 8–10pm</div><div class="mtp">3 problemas diarios mínimo — en el almuerzo o el transporte. 20 min diarios supera 2 horas solo antes del examen. Construya el hábito primero.</div><div class="mtm">Extra: <span>~2.5 hrs/sem</span> · Cuándo: <span>Vie 5:30pm + Mié alternando</span></div></div>
+
+<div class="mc mc3"><div class="mic">🌐</div><div class="mnm">Gestión de Aduanas</div><div class="mwh">Clase: Jue 7–10pm (virtual, 3h)</div><div class="mtp">Preparación pre-clase obligatoria. Llegue habiendo leído el tema — así la clase es refuerzo. Prepare 1–2 preguntas cada jueves para mantenerse activo.</div><div class="mtm">Extra: <span>~2.5 hrs/sem</span> · Cuándo: <span>Jue 5:30pm (prep) + Sáb 9am</span></div></div>
+
+<div class="sec">Técnicas Clave</div>
+<div class="tr"><div class="tn">01</div><div><div class="tnm">Active Recall</div><div class="tds">Cierre apuntes, escriba de memoria. Más efectivo que releer o subrayar.</div></div></div>
+<div class="tr"><div class="tn">02</div><div><div class="tnm">Registro de errores</div><div class="tds">Identifique en qué paso falló. Antes del examen, revise ese registro primero.</div></div></div>
+<div class="tr"><div class="tn">03</div><div><div class="tnm">Ritual de dudas 15 min</div><div class="tds">Al salir de cada clase, anote solo las dudas. Son la agenda del próximo bloque.</div></div></div>
+<div class="tr"><div class="tn">04</div><div><div class="tnm">Repaso espaciado</div><div class="tds">Estudia hoy → repasa en 2 días → repasa en 7 días. Consolida sin duplicar tiempo.</div></div></div>
+</div>
+
+<!-- ===== PANEL: TRACKER ===== -->
+<div class="pnl" id="p5">
+<div class="sec" style="margin-top:.5rem;">Heatmap — 8 Semanas <button class="cbtn" style="margin-left:.5rem;font-size:.58rem;" onclick="clrHm()">Limpiar</button></div>
+<div class="al t"><span>💡</span><span>Toque una celda para registrar: 1 toque = parcial · 2 = completado · 3 = excelente · 4 = limpiar</span></div>
+<div class="hmw">
+  <div class="hmlb"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+  <div id="hmg"></div>
+  <div class="hmleg"><span>Menos</span><div class="hmsw h0"></div><div class="hmsw h1"></div><div class="hmsw h2"></div><div class="hmsw h3"></div><span>Más</span></div>
+</div>
+<div class="sec" style="margin-top:.8rem;">Estadísticas</div>
+<div class="pg" id="pgb">Registre días para ver estadísticas.</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav>
+  <button class="on" onclick="go(0)"><span>📅</span>Semana</button>
+  <button onclick="go(1)"><span>🕐</span>Horario</button>
+  <button onclick="go(2)"><span>📆</span>Exámenes</button>
+  <button onclick="go(3)"><span>⏱</span>Pomodoro</button>
+  <button onclick="go(4)"><span>📚</span>Materias</button>
+  <button onclick="go(5)"><span>📊</span>Tracker</button>
+</nav>
+
+<script>
+// NAV
+function go(i){
+  document.querySelectorAll('.pnl').forEach((p,j)=>p.classList.toggle('on',i===j));
+  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  if(i===5)rHm();
+  if(i===2){ldEx();re();}
+  window.scrollTo(0,0);
+}
+
+// ACCORDION
+function tog(id){document.getElementById(id).classList.toggle('op');}
+
+// MOTIV
+const QQ=['La disciplina es elegir entre lo que quieres ahora y lo que más quieres.','El éxito es la suma de esfuerzos pequeños repetidos día tras día.','No cuentes los días; haz que los días cuenten. — M. Ali','El conocimiento es el único activo que no se deprecia.','Cada bloque de estudio es una inversión en su patrimonio intelectual.'];
+document.getElementById('motiv').textContent='✦ '+QQ[Math.floor(Math.random()*QQ.length)];
+
+// ESTA SEMANA
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const GOLD={0:'Dom',3:'Mié',5:'Vie',6:'Sáb'};
+const TIPS={
+  0:['Descanso','Iglesia + descanso. Repaso de 30 min solo si hay examen esta semana.'],
+  1:['Lunes','Clase 6–10pm. Atención activa = estudio hecho. Anote dudas al salir.'],
+  2:['Martes','Clase virtual 2–4pm + Álgebra 8–10pm. Doble clase — conserve energía.'],
+  3:['Miércoles ⭐','Ventana de estudio 5:30–6:45pm. Su mejor bloque de la semana. Protéjalo.'],
+  4:['Jueves','Preparación Aduanas 5:30pm. Llegue a clase habiendo leído el tema.'],
+  5:['Viernes ⭐','Álgebra 5:30pm + Contabilidad 7pm. Uno de sus días más productivos.'],
+  6:['Sábado ⭐','Mañana de oro 9–11:30am. Estudio profundo. Protéjala a toda costa.']
+};
+const dow=new Date().getDay();
+document.getElementById('fw-day').textContent=DN[dow];
+document.getElementById('fw-tip').textContent=TIPS[dow][0];
+document.getElementById('fw-sub').textContent=TIPS[dow][1];
+document.getElementById('stat1').textContent=GOLD[dow]||(dow<3?'Mié':'Sáb');
+
+// CHECKLIST
+const TASKS={
+  0:[['Iglesia mañana',false],['Repaso 30 min (si hay examen)',false],['Planificar semana entrante',false]],
+  1:[['Clase 6–8pm: participación activa',false],['Contabilidad 8–10pm',false],['Anotar dudas',false]],
+  2:[['Clase virtual 2–4pm',false],['Repaso rápido 4:00–4:45pm',false],['Álgebra 8–10pm',false],['Anotar dudas',false]],
+  3:[['Bloque estudio 5:30–6:45pm ⭐',false],['Iglesia 7–9pm',false]],
+  4:[['Prep Aduanas 5:30–6:45pm',false],['Clase Aduanas 7–10pm',false],['Anotar dudas',false]],
+  5:[['Álgebra práctica 5:30–6:45pm ⭐',false],['Contabilidad 7–10pm',false],['Planificar semana entrante',false]],
+  6:[['Estudio profundo 9–11:30am ⭐',false],['Clase 12–3pm',false],['Iglesia 7–10pm',false]]
+};
+const tcl=document.getElementById('today-cl');
+(TASKS[dow]||[]).forEach(([t],i)=>{
+  const d=document.createElement('div');d.className='ci';d.id='ci'+i;
+  d.innerHTML=`<input type="checkbox" id="cb${i}" onchange="tsk(${i})"><label for="cb${i}">${t}</label>`;
+  tcl.appendChild(d);
+});
+function tsk(i){document.getElementById('ci'+i).classList.toggle('dn',document.getElementById('cb'+i).checked);}
+
+// EXAMS
+const EK='sp_ex4';
+function sv(){sessionStorage.setItem(EK,JSON.stringify({d1:document.getElementById('d1').value,d2:document.getElementById('d2').value,d3:document.getElementById('d3').value}));}
+function ldEx(){const s=JSON.parse(sessionStorage.getItem(EK)||'{}');['d1','d2','d3'].forEach(k=>{if(s[k])document.getElementById(k).value=s[k];});}
+function clrEx(){['d1','d2','d3'].forEach(k=>document.getElementById(k).value='');sessionStorage.removeItem(EK);re();}
+function du(ds){if(!ds)return null;const t=new Date(ds+'T12:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.ceil((t-n)/86400000);}
+function str(d){
+  if(d===null)return'Sin fecha. Ingrese su próxima fecha de examen.';
+  if(d<0)return'Examen pasado. Actualice la fecha.';
+  if(d===0)return'¡HOY es el examen! Repaso liviano — confíe en su preparación.';
+  if(d<=3)return`¡Faltan ${d} día${d>1?'s':''}! Modo examen activo.`;
+  if(d<=7)return`${d} días. Empiece a repasar errores propios y Active Recall.`;
+  if(d<=14)return`${d} días. Agregue 30 min extra el viernes.`;
+  return`${d} días. Ritmo normal — el sistema lo prepara.`;
+}
+function re(){
+  const EX=[{id:'d1',n:'📊 Contabilidad',c:'a'},{id:'d2',n:'📐 Álgebra',c:'b'},{id:'d3',n:'🌐 Aduanas',c:'g'}];
+  document.getElementById('ecards').innerHTML=EX.map(e=>{
+    const v=document.getElementById(e.id)?document.getElementById(e.id).value:'';
+    const d=du(v),pct=d===null?0:d<=0?100:Math.max(0,100-d/60*100);
+    const lbl=d===null?'—':d<0?'✓':d;
+    const sub=d===null?'Sin fecha':d<0?'Completado':d===0?'¡HOY!':d===1?'día':d+' días';
+    return`<div class="ec ${e.c}"><div class="en">${e.n}</div><div class="edt">${v?new Date(v+'T12:00:00').toLocaleDateString('es-DO',{weekday:'short',day:'numeric',month:'short'}):'Sin fecha definida'}</div><div class="ecnt">${lbl}</div><div class="ecl">${sub}</div><div class="ebar"><div class="ebf" style="width:${pct}%"></div></div><div class="estr">${str(d)}</div></div>`;
+  }).join('');
+}
+ldEx();re();
+
+// POMODORO
+let pRun=false,pInt=null,pWk=true,pSec=3000,pTot=3000,pDone=0;
+const CIRC=2*Math.PI*70;
+function pmc(){document.getElementById('pml').textContent=document.getElementById('psel').value;}
+function prd(){
+  const m=String(Math.floor(pSec/60)).padStart(2,'0'),s=String(pSec%60).padStart(2,'0');
+  document.getElementById('ptm').textContent=m+':'+s;
+  document.getElementById('rfg').style.strokeDashoffset=CIRC*(1-pSec/pTot);
+  document.getElementById('pw').className='pw '+(pWk?'wk':'bk');
+  document.getElementById('pph').textContent=pWk?'ENFOQUE':'DESCANSO';
+  document.getElementById('psb').textContent=pWk?'Mantén el foco — sin interrupciones':'Descansa: levántate, estira, toma agua';
+  document.getElementById('pcnt').textContent='Pomodoros: '+pDone;
+}
+function ptog(){
+  if(pRun){clearInterval(pInt);pRun=false;document.getElementById('pbtn').textContent='▶ Continuar';}
+  else{pRun=true;document.getElementById('pbtn').textContent='⏸ Pausar';pInt=setInterval(()=>{pSec--;if(pSec<=0){clearInterval(pInt);pRun=false;if(pWk){pDone++;pWk=false;pSec=600;pTot=600;}else{pWk=true;pSec=3000;pTot=3000;}document.getElementById('pbtn').textContent='▶ Iniciar';}prd();},1000);}
+}
+function prst(){clearInterval(pInt);pRun=false;pWk=true;pSec=3000;pTot=3000;document.getElementById('pbtn').textContent='▶ Iniciar';prd();}
+function pskp(){clearInterval(pInt);pRun=false;if(pWk){pDone++;pWk=false;pSec=600;pTot=600;}else{pWk=true;pSec=3000;pTot=3000;}document.getElementById('pbtn').textContent='▶ Iniciar';prd();}
+prd();
+
+// HEATMAP
+const TK='sp_hm4';
+let hm=JSON.parse(sessionStorage.getItem(TK)||'{}');
+function rHm(){
+  const g=document.getElementById('hmg');g.innerHTML='';
+  for(let w=0;w<8;w++){
+    const r=document.createElement('div');r.className='hmr';
+    const lb=document.createElement('div');lb.className='hmrl';lb.textContent='S'+(w+1);r.appendChild(lb);
+    for(let d=0;d<7;d++){
+      const k=`${w}-${d}`,v=hm[k]||0,c=document.createElement('div');
+      c.className=`hmc h${v}`;
+      c.onclick=()=>{hm[k]=(v+1)%4;sessionStorage.setItem(TK,JSON.stringify(hm));c.className=`hmc h${hm[k]}`;uSt();};
+      r.appendChild(c);
+    }
+    g.appendChild(r);
+  }
+  uSt();
+}
+function clrHm(){hm={};sessionStorage.removeItem(TK);rHm();}
+function uSt(){
+  const vs=Object.values(hm),tot=8*7;
+  const d3=vs.filter(v=>v===3).length,d2=vs.filter(v=>v===2).length,d1=vs.filter(v=>v===1).length;
+  const pct=Math.round(((d3*3+d2*2+d1)/(tot*3))*100);
+  document.getElementById('stat2').textContent=pct+'%';
+  const col=pct>=70?'var(--grn)':pct>=40?'var(--acc)':'var(--red)';
+  document.getElementById('pgb').innerHTML=`Días con registro: <strong>${vs.filter(v=>v>0).length}</strong> de ${tot}<br>Excelente: <strong style="color:var(--acc)">${d3}</strong> · Completado: <strong style="color:var(--blu)">${d2}</strong> · Parcial: <strong style="color:var(--grn)">${d1}</strong><br>Adherencia: <strong style="color:${col};font-size:1.05em">${pct}%</strong><br><span style="font-size:.67rem">${pct>=70?'✅ Excelente ritmo.':pct>=40?'⚡ Buen comienzo — sea constante.':'📌 Meta 70%+. Recuerde: 15 min cuenta.'}</span>`;
+}
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
